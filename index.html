@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ecommerce</title>
+    <style>
+        * {
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 20px;
+            padding: auto;
+            background-color: #f4f4f4;
+            text-align: center;
+            justify-content: center;
+        }
+
+        .title {
+            color: #333;
+            font-size: 40px;
+            margin-bottom: 20px;
+
+        }
+
+        button {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .container-product {
+            background-color: white;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            display: inline-block;
+            text-align: left;
+            top: 50%;
+            transform: translateY(50%);
+            grid: 70%;
+            margin: 10px;
+        }
+        
+        /* Adicionei um estilo para o card ficar mais bonito, pois você usava .produto-card no HTML mas .container-product no CSS antigo */
+        .produto-card {
+            background-color: white;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            display: inline-block;
+            margin: 10px;
+            width: 250px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+    <h1 class="title">Ecommerce</h1>
+
+    <div class="produto-card">
+        <img src="/img/camisa.png" style="height: 200px; width: 200px;" alt="">
+        <h3 class="nome-prod">Produto:Camisa</h3>
+        <h3 class="preco-prod">Preço:R$50,00</h3>
+        <label>
+            Quantidade:
+            <input type="number" class="qtd-prod" min="1" max="100" value="1">
+        </label>
+        <br><br>
+        <button class="btn-adicionar">Adicionar ao carrinho</button>
+    </div>
+
+    <div class="produto-card">
+        <img src="/img/Calca.png" style="height: 200px; width: 200px;" alt="">
+        <h3 class="nome-prod">Produto:Calça</h3>
+        <h3 class="preco-prod">Preço:R$130,00</h3>
+        <label>
+            Quantidade:
+            <input type="number" class="qtd-prod" min="1" max="100" value="1">
+        </label>
+        <br><br>
+        <button class="btn-adicionar">Adicionar ao carrinho</button>
+    </div>
+
+    <div class="produto-card">
+        <img src="/img/tenis.png" style="height: 200px; width: 200px;" alt="">
+        <h3 class="nome-prod">Produto:Tenis nike</h3>
+        <h3 class="preco-prod">Preço:R$250,00</h3>
+        <label>
+            Quantidade:
+            <input type="number" class="qtd-prod" min="1" max="100" value="1">
+        </label>
+        <br><br>
+        <button class="btn-adicionar">Adicionar ao carrinho</button>
+    </div>
+
+    <div class="produto-card">
+        <img src="/img/blusa.png" style="height: 200px; width: 200px;" alt="">
+        <h3 class="nome-prod">Produto:Blusa</h3>
+        <h3 class="preco-prod">Preço:R$120,00</h3>
+        <label>
+            Quantidade:
+            <input type="number" class="qtd-prod" min="1" max="100" value="1">
+        </label>
+        <br><br>
+        <button class="btn-adicionar">Adicionar ao carrinho</button>
+    </div>
+
+    <script>
+        // O Javascript agora vai encontrar os elementos corretos
+        const botoes = document.querySelectorAll('.btn-adicionar');
+
+        botoes.forEach(botao => {
+            botao.addEventListener('click', function(event) {
+                
+                const card = event.target.closest('.produto-card');
+
+                // Pega o texto e divide pelos dois pontos ":"
+                const nome = card.querySelector('.nome-prod').innerText.split(':')[1];
+                const preco = card.querySelector('.preco-prod').innerText.split(':')[1];
+                
+                // Agora ele acha o input pela classe .qtd-prod
+                const quantidade = card.querySelector('.qtd-prod').value;
+
+                const produto = {
+                    nome: nome.trim(),
+                    preco: preco.trim(),
+                    quantidade: quantidade
+                };
+
+                let carrinho = JSON.parse(localStorage.getItem('carrinho')) || [];
+                carrinho.push(produto);
+                localStorage.setItem('carrinho', JSON.stringify(carrinho));
+
+                // Redireciona
+                window.location.href = 'carrinho.html';
+            });
+        });
+    </script>
+
+</body>
+</html>
